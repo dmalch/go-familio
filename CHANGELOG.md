@@ -1,3 +1,27 @@
+## 1.4.2
+
+Dependencies only. The library's API and the CLI are unchanged.
+
+### CHANGED
+
+- **Security bumps of indirect dependencies.** `golang.org/x/crypto` v0.53.0 → v0.59.0 is past
+  [GO-2026-6354](https://pkg.go.dev/vuln/GO-2026-6354) and
+  [GO-2026-6355](https://pkg.go.dev/vuln/GO-2026-6355) (DoS in `x/crypto/ssh`), and
+  `golang.org/x/net` v0.56.0 → v0.63.0 is past [GO-2026-6860](https://pkg.go.dev/vuln/GO-2026-6860)
+  and [GO-2026-6866](https://pkg.go.dev/vuln/GO-2026-6866) (`x/net/html`). The library calls none
+  of those symbols: x/crypto comes in through sweetcookie's `pbkdf2`, and x/net only through
+  gomega in tests. The bump keeps the go.mod that importers inherit off the vulnerable ranges.
+  `x/sys` and `x/text` move with them.
+- **`github.com/steipete/sweetcookie` v0.0.2 → v0.1.0.** Reading the `t` cookie from a browser
+  now also finds Firefox profiles installed through Snap, Flatpak or an XDG root on Linux; the
+  existing profile order still wins. Its SQLite reader moves with it (`modernc.org/sqlite`
+  v1.53.0 → v1.58.0).
+
+### TESTS & DOCS
+
+- CI pins golangci-lint to v2.15.0 instead of `latest`, so a new linter release cannot turn an
+  unrelated PR red.
+
 ## 1.4.1
 
 CLI only. The library is unchanged.
